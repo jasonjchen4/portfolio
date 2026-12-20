@@ -1,0 +1,7 @@
+.hoop-net,.hoop-rim { position:absolute; pointer-events:none; height:auto; }
+.hoop-net { left:56.66667%; top:34.68208%; width:2.85714%; transform-origin:50% 0; }
+.hoop-rim { left:56.50794%; top:33.98844%; width:3.17460%; }
+
+.brand img,.shoot-btn img { aspect-ratio:1; flex-shrink:0; height:auto; }
+.game-ball { width:2.8%; }
+.hero .actions .btn { white-space:nowrap; }
