@@ -116,7 +116,12 @@ async function prepareCourt() {
   function release() {
     cancelAnimationFrame(tick);
     const strength = power(performance.now());
-    marker.style.left = '0%';
+    // Fade in place so the reset never sweeps across the meter.
+    marker.style.left = strength * 100 + '%';
+    marker.style.opacity = '0';
+    if (!reducedMotion.matches) {
+      marker.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-out' });
+    }
     const error = strength - .72;
     const made = strength >= .60 && strength <= .84;
     state = 'flight';
@@ -140,6 +145,11 @@ async function prepareCourt() {
     ball.style.transform = 'translate(-50%,-50%) rotate(' + spin + 'deg) scale(' + scale + ')';
   }
   function finish() {
+    marker.style.left = '0%';
+    marker.style.opacity = '1';
+    if (state === 'flight' && !reducedMotion.matches) {
+      marker.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    }
     net.style.transform = '';
     place(...start);
     state = 'idle';
