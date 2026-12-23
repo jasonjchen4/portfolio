@@ -58,7 +58,7 @@ async function prepareCourt() {
 
   function clearMeter() {
     marker.style.left = '0%';
-    hint.textContent = 'Release in green';
+    hint.textContent = 'Shoot in green';
   }
 
   reset.addEventListener('click', () => {
@@ -77,57 +77,55 @@ async function prepareCourt() {
     return 1 - Math.abs(1 - phase % 2);
   }
 
+  const holdMs = 200;
   function aim(now) {
+    if (state === 'pressed') {
+      if (now < started) {
+        tick = requestAnimationFrame(aim);
+        return;
+      }
+      state = 'aiming';
+      reset.disabled = true;
+      clearMeter();
+      label.textContent = 'Release';
+    }
     if (now - started > 10000) return cancel();
     marker.style.left = power(now) * 100 + '%';
     tick = requestAnimationFrame(aim);
   }
 
   function press(key) {
-    if (state === 'aiming' && input === null) return release();
     if (state !== 'idle') return;
-    state = 'aiming';
+    // Ignore short taps without moving the meter or changing the controls.
+    state = 'pressed';
     input = key;
-    started = performance.now();
-    reset.disabled = true;
-    clearMeter();
-    label.textContent = 'Release';
-    aim(started);
+    started = performance.now() + holdMs;
+    tick = requestAnimationFrame(aim);
   }
 
   function lift(key) {
-    if (state !== 'aiming' || key !== input) return;
-    if (performance.now() - started < 180) {
-      input = null;
-      label.textContent = 'Shoot';
-      hint.textContent = 'Tap in green';
-    } else {
-      release();
-    }
+    if (key !== input) return;
+    if (state === 'pressed') return cancel();
+    if (state === 'aiming') release();
   }
 
   function cancel() {
-    if (state !== 'aiming') return;
+    if (state !== 'pressed' && state !== 'aiming') return;
     cancelAnimationFrame(tick);
-    clearMeter();
-    finish();
+    if (state === 'pressed') state = 'idle';
+    else finish();
   }
 
   function release() {
     cancelAnimationFrame(tick);
     const strength = power(performance.now());
-    // Fade in place so the reset never sweeps across the meter.
     marker.style.left = strength * 100 + '%';
-    marker.style.opacity = '0';
-    if (!reducedMotion.matches) {
-      marker.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-out' });
-    }
     const error = strength - .72;
     const made = strength >= .60 && strength <= .84;
     state = 'flight';
     button.setAttribute('aria-disabled', 'true');
     label.textContent = 'In flight';
-    hint.textContent = 'Free throw';
+    hint.textContent = '';
     function record() {
       if (made) points++;
       run = made ? run + 1 : 0;
@@ -136,7 +134,7 @@ async function prepareCourt() {
         (error < 0 ? 'Too short' : 'Too strong');
       status.textContent = hint.textContent + ' Points: ' + points + '. Streak: ' + run + '.';
     }
-    shoot(error, made, record);
+    shoot(strength, error, made, record);
   }
 
   function place(x, y, spin = 0, scale = 1) {
@@ -145,11 +143,7 @@ async function prepareCourt() {
     ball.style.transform = 'translate(-50%,-50%) rotate(' + spin + 'deg) scale(' + scale + ')';
   }
   function finish() {
-    marker.style.left = '0%';
-    marker.style.opacity = '1';
-    if (state === 'flight' && !reducedMotion.matches) {
-      marker.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
-    }
+    clearMeter();
     net.style.transform = '';
     place(...start);
     state = 'idle';
@@ -157,7 +151,7 @@ async function prepareCourt() {
     reset.disabled = false;
     button.removeAttribute('aria-disabled');
   }
-  function shoot(error, made, record) {
+  function shoot(strength, error, made, record) {
     const side = Math.sign(error);
     const offset = made ? error * .03 : side * .015;
     const launched = performance.now();
@@ -172,11 +166,15 @@ async function prepareCourt() {
     function frame(now) {
       if (reducedMotion.matches) {
         if (!recorded) record();
-        finish();
+        setTimeout(finish, 600);
         return;
       }
       const t = Math.max(0, now - launched) / 1000;
       const elapsed = t - flight;
+      // Smoothly rewind from the release point as the ball travels to the rim.
+      const progress = Math.min(1, t / flight);
+      const remaining = 1 - progress * progress * (3 - 2 * progress);
+      marker.style.left = strength * remaining * 100 + '%';
       if (elapsed < 0) {
         const k = t / flight;
         const ease = k * (2 - k);
@@ -223,6 +221,7 @@ async function prepareCourt() {
     requestAnimationFrame(frame);
   }
   place(...start);
+  clearMeter();
   ball.hidden = false;
   document.querySelector('.arena-bar').hidden = false;
   button.addEventListener('pointerdown', event => {
@@ -243,12 +242,6 @@ async function prepareCourt() {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
     lift(event.key);
-  });
-  // Assistive technology can activate the button without a pointer or key.
-  button.addEventListener('click', event => {
-    if (event.detail !== 0) return;
-    press('click');
-    lift('click');
   });
   button.addEventListener('blur', cancel);
   window.addEventListener('blur', cancel);
