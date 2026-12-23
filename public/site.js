@@ -116,7 +116,7 @@ async function prepareCourt() {
   function release() {
     cancelAnimationFrame(tick);
     const strength = power(performance.now());
-    marker.style.left = strength * 100 + '%';
+    marker.style.left = '0%';
     const error = strength - .72;
     const made = strength >= .60 && strength <= .84;
     state = 'flight';
