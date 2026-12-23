@@ -58,7 +58,7 @@ async function prepareCourt() {
 
   function clearMeter() {
     marker.style.left = '0%';
-    hint.textContent = 'Release in green';
+    hint.textContent = 'Shoot in green';
   }
 
   reset.addEventListener('click', () => {
@@ -140,7 +140,7 @@ async function prepareCourt() {
     ball.style.transform = 'translate(-50%,-50%) rotate(' + spin + 'deg) scale(' + scale + ')';
   }
   function finish() {
-    marker.style.left = '0%';
+    clearMeter();
     net.style.transform = '';
     place(...start);
     state = 'idle';
@@ -163,7 +163,7 @@ async function prepareCourt() {
     function frame(now) {
       if (reducedMotion.matches) {
         if (!recorded) record();
-        finish();
+        setTimeout(finish, 600);
         return;
       }
       const t = Math.max(0, now - launched) / 1000;
@@ -218,6 +218,7 @@ async function prepareCourt() {
     requestAnimationFrame(frame);
   }
   place(...start);
+  clearMeter();
   ball.hidden = false;
   document.querySelector('.arena-bar').hidden = false;
   button.addEventListener('pointerdown', event => {
