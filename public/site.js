@@ -125,7 +125,7 @@ async function prepareCourt() {
     state = 'flight';
     button.setAttribute('aria-disabled', 'true');
     label.textContent = 'In flight';
-    hint.textContent = 'Free throw';
+    hint.textContent = '';
     function record() {
       if (made) points++;
       run = made ? run + 1 : 0;
