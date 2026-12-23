@@ -245,6 +245,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 @media (min-width: 701px) {
   .projects .illustrated { grid-template-rows: max-content 1fr; }
   .illustrated .entry-body { grid-column: 2; grid-row: 1 / 3; }
+  #ankle-brace .entry-body { align-self: center; }
   .projects .illustrated .photos { grid-column: 1; grid-row: 2; gap: 14px; }
 }
 
