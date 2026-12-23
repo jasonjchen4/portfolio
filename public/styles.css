@@ -47,7 +47,7 @@ nav .contact-nav{display:inline-flex;align-items:center;gap:.55rem;border:1px so
 .arena-bar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;border:1px solid #4a5566;border-radius:4px;overflow:hidden;background:#151d29;white-space:nowrap}
 .shoot-btn,.score{display:flex;align-items:center;justify-content:center;gap:.53rem}
 .shoot-btn{border:0;padding:7px 12px 7px 10px;background:transparent;color:#f7f3ec;font-size:.85rem;font-weight:600;min-height:44px}
-.shoot-btn[aria-disabled="true"]{cursor:wait;background:#283342;color:#d1d4da}
+.shoot-btn[aria-disabled="true"]{cursor:default;background:#283342;color:#d1d4da}
 .shoot-btn:not([aria-disabled]):hover{background:#2b3543}
 .shoot-btn:focus-visible{outline-offset:-4px;outline-color:var(--orange)}
 .score{border-left:1px solid #4a5566;padding:3px 11px;background:#0f1620;gap:.45rem;min-width:69px}
