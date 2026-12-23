@@ -77,40 +77,43 @@ async function prepareCourt() {
     return 1 - Math.abs(1 - phase % 2);
   }
 
+  const holdMs = 200;
   function aim(now) {
+    if (state === 'pressed') {
+      if (now < started) {
+        tick = requestAnimationFrame(aim);
+        return;
+      }
+      state = 'aiming';
+      reset.disabled = true;
+      clearMeter();
+      label.textContent = 'Release';
+    }
     if (now - started > 10000) return cancel();
     marker.style.left = power(now) * 100 + '%';
     tick = requestAnimationFrame(aim);
   }
 
   function press(key) {
-    if (state === 'aiming' && input === null) return release();
     if (state !== 'idle') return;
-    state = 'aiming';
+    // Ignore short taps without moving the meter or changing the controls.
+    state = 'pressed';
     input = key;
-    started = performance.now();
-    reset.disabled = true;
-    clearMeter();
-    label.textContent = 'Release';
-    aim(started);
+    started = performance.now() + holdMs;
+    tick = requestAnimationFrame(aim);
   }
 
   function lift(key) {
-    if (state !== 'aiming' || key !== input) return;
-    if (performance.now() - started < 180) {
-      input = null;
-      label.textContent = 'Shoot';
-      hint.textContent = 'Tap in green';
-    } else {
-      release();
-    }
+    if (key !== input) return;
+    if (state === 'pressed') return cancel();
+    if (state === 'aiming') release();
   }
 
   function cancel() {
-    if (state !== 'aiming') return;
+    if (state !== 'pressed' && state !== 'aiming') return;
     cancelAnimationFrame(tick);
-    clearMeter();
-    finish();
+    if (state === 'pressed') state = 'idle';
+    else finish();
   }
 
   function release() {
@@ -239,12 +242,6 @@ async function prepareCourt() {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
     lift(event.key);
-  });
-  // Assistive technology can activate the button without a pointer or key.
-  button.addEventListener('click', event => {
-    if (event.detail !== 0) return;
-    press('click');
-    lift('click');
   });
   button.addEventListener('blur', cancel);
   window.addEventListener('blur', cancel);
