@@ -232,10 +232,12 @@ html:has(.viewer[open]) { overflow: hidden; }
   .org-heading { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 
-#kid-captain header img { display: block; width: 144px; height: auto; margin: 12px 0 0 -10px; }
-@media (max-width: 700px) {
-  #kid-captain header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  #kid-captain header img { width: clamp(76px, 22vw, 100px); margin: 0; flex-shrink: 0; }
+#kid-captain .entry-body { display: flow-root; }
+#kid-captain .entry-body img {
+  float: right;
+  width: clamp(82px, 25%, 144px);
+  height: auto;
+  margin: 0 0 10px 16px;
 }
 
 .projects .illustrated { row-gap: 16px; }

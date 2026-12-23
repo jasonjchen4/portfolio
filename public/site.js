@@ -116,12 +116,7 @@ async function prepareCourt() {
   function release() {
     cancelAnimationFrame(tick);
     const strength = power(performance.now());
-    // Fade in place so the reset never sweeps across the meter.
     marker.style.left = strength * 100 + '%';
-    marker.style.opacity = '0';
-    if (!reducedMotion.matches) {
-      marker.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-out' });
-    }
     const error = strength - .72;
     const made = strength >= .60 && strength <= .84;
     state = 'flight';
@@ -136,7 +131,7 @@ async function prepareCourt() {
         (error < 0 ? 'Too short' : 'Too strong');
       status.textContent = hint.textContent + ' Points: ' + points + '. Streak: ' + run + '.';
     }
-    shoot(error, made, record);
+    shoot(strength, error, made, record);
   }
 
   function place(x, y, spin = 0, scale = 1) {
@@ -146,10 +141,6 @@ async function prepareCourt() {
   }
   function finish() {
     marker.style.left = '0%';
-    marker.style.opacity = '1';
-    if (state === 'flight' && !reducedMotion.matches) {
-      marker.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
-    }
     net.style.transform = '';
     place(...start);
     state = 'idle';
@@ -157,7 +148,7 @@ async function prepareCourt() {
     reset.disabled = false;
     button.removeAttribute('aria-disabled');
   }
-  function shoot(error, made, record) {
+  function shoot(strength, error, made, record) {
     const side = Math.sign(error);
     const offset = made ? error * .03 : side * .015;
     const launched = performance.now();
@@ -177,6 +168,10 @@ async function prepareCourt() {
       }
       const t = Math.max(0, now - launched) / 1000;
       const elapsed = t - flight;
+      // Smoothly rewind from the release point as the ball travels to the rim.
+      const progress = Math.min(1, t / flight);
+      const remaining = 1 - progress * progress * (3 - 2 * progress);
+      marker.style.left = strength * remaining * 100 + '%';
       if (elapsed < 0) {
         const k = t / flight;
         const ease = k * (2 - k);
