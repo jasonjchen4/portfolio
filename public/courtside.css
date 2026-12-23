@@ -91,7 +91,7 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
 }
 .shoot-btn img { display: block; }
 .shoot-btn:not([aria-disabled]):hover { background: var(--accent); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 25%); }
-.shoot-btn[aria-disabled=true] { background: var(--accent); color: white; cursor: wait; }
+.shoot-btn[aria-disabled=true] { background: var(--accent); color: white; cursor: default; }
 .shoot-btn:focus-visible { outline-color: white; }
 .score { padding: 0 0 0 12px; border: 1px solid #b9caea; background: #edf3ff; gap: 6px; }
 .score span { color: var(--muted); font-weight: 600; }
