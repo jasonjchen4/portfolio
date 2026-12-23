@@ -131,6 +131,7 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
 }
 .arena-bar[hidden] { display: none; }
 .shot-guide {
+  min-height: 18px; /* Reserve one line even when the shot hint is empty. */
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 110px 1fr;
