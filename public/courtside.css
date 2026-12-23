@@ -195,7 +195,7 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
   text-decoration: none;
   white-space: nowrap;
 }
-.hero .actions .btn { background: var(--accent); color: white; }
+.hero .actions > a { margin: 0; background: var(--accent); color: white; }
 .profiles { display: flex; gap: inherit; }
 .hero .actions .profiles a {
   width: 44px;
@@ -208,7 +208,7 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
   border-color: var(--accent);
   color: var(--accent);
 }
-.hero .actions .btn:hover { background: #103daf; border-color: #103daf; color: white; }
+.hero .actions > a:hover { background: #103daf; border-color: #103daf; color: white; }
 .hero .actions a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 435px), (min-width: 781px) and (max-width: 870px) {
   .hero .actions { gap: 7px; }
