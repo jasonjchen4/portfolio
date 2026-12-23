@@ -218,3 +218,16 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
   .hero .actions { display: grid; grid-template-columns: auto auto; }
   .hero .actions .profiles { grid-column: 1 / -1; }
 }
+
+/* Student branch logo from DukeIEEE/DukeIEEE.github.io, img/logo2.png */
+.roles img[src$="duke-ieee.png"] { background: #012169; padding: 10px; }
+@media (min-width: 940px) {
+  .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+  .roles .org-heading { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .roles .org-heading img { height: 64px; }
+}
+@media (min-width: 701px) and (max-width: 939px) {
+  .roles { grid-template-columns: 1fr; grid-template-rows: none; gap: 28px; }
+  .roles article { display: flex; grid-row: auto; }
+  .roles .org-heading { flex-direction: row; align-items: center; gap: 18px; }
+}
