@@ -30,10 +30,9 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
 .experience-entry:first-of-type,.projects .illustrated:first-of-type,.roles,.footer,.court-life .feature{border-top:1px solid var(--line)}
 .court-life .feature{padding-top:40px}
 .arena{width:100%;margin:0 auto;max-width:500px}
-.arena-bar,.score,.shoot-btn:not([aria-disabled]):hover{background:transparent;border-color:var(--line);border-radius:0}
+.arena-bar,.score{background:transparent;border-color:var(--line);border-radius:0}
 .arena-bar{border:none;gap:8px}
 .score span,.shoot-btn,.score strong{color:var(--accent)}
-.shoot-btn:hover{text-decoration:underline}
 .score{padding:0 14px}
 .viewer{background:var(--paper)}
 .viewer-toolbar a{color:var(--ink)}
@@ -60,7 +59,6 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
  .section .illustrated,.experience-entry{margin-top:20px;padding-top:20px}
  .hero-deck{font-size:17px}
 }
-.shoot-btn[aria-disabled=true]{background:transparent;color:var(--muted)}
 
 
 /* Keep the section title and its rule together at every width. */
@@ -89,11 +87,11 @@ nav .contact-nav{border:0;padding:0;color:var(--accent)}
 .shoot-btn, .score { border-radius: 8px; min-height: 44px; }
 .shoot-btn {
   background: var(--accent); color: white; padding: 0 16px;
-  font: 600 14px var(--sans); transition: background-color .15s;
+  font: 600 14px var(--sans);
 }
 .shoot-btn img { display: block; }
-.shoot-btn:not([aria-disabled]):hover { background: #103daf; border-radius: 8px; text-decoration: none; }
-.shoot-btn[aria-disabled=true] { background: #365eb7; color: white; cursor: wait; }
+.shoot-btn:not([aria-disabled]):hover { background: var(--accent); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 25%); }
+.shoot-btn[aria-disabled=true] { background: var(--accent); color: white; cursor: wait; }
 .shoot-btn:focus-visible { outline-color: white; }
 .score { padding: 0 0 0 12px; border: 1px solid #b9caea; background: #edf3ff; gap: 6px; }
 .score span { color: var(--muted); font-weight: 600; }
